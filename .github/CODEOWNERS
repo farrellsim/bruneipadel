@@ -1,0 +1,3 @@
+# The owner reviews every change. Once main is protected with
+# "Require review from Code Owners", no PR merges without this approval.
+* @farrellsim

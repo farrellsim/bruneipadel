@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+dist
+coverage
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+.vercel
+.DS_Store
+npm-debug.log*
+.claude/worktrees/
+.claude/settings.local.json
+.superpowers/
+__pycache__/
