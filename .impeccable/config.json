@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-14T17:02:09.458Z",
+        "reason": "Chrome trophy finish on the '#1' numeral only, carried over from the live site's brand; never used on headings or body text"
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-14T17:12:56.451Z",
+        "reason": "Physical ball bounce in the empty-state court illustration (gravity), not bounce easing on UI controls"
+      }
+    ]
+  }
+}
