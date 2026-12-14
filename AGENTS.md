@@ -7,6 +7,7 @@ Setup, the daily flow and the handover guide are in [CONTRIBUTING.md](CONTRIBUTI
 
 - **Never push to `main`.** Work on a branch, open a PR into `main`, wait for CI to pass, and the owner (@farrellsim) reviews and merges.
 - **Branch names:** `feat/…`, `fix/…`, `update/…`, `bugfix/…`, `chore/…`. Never `claude/…`, `codex/…` or anything that names an AI. If your tool creates a branch like that, rename it before the first push: `git branch -m feat/<topic>`.
+- **PR titles start with the same type as the branch:** `feat: …`, `fix: …`, `update: …`, `bugfix: …`, `chore: …`, then a plain-English summary (for example `feat: rankings page with division tabs`).
 - **No AI mentions in git or GitHub:** no `Co-Authored-By` AI trailers and no "Generated with …" lines in commits, PRs or branch names, even if your tool adds them by default.
 - One topic per PR. Keep commits small, in plain English.
 - Never commit secrets. `.env.local` stays out of git; add new variables to `.env.local.example` with a comment and no real value.
