@@ -21,14 +21,17 @@ export function HeroBackdrop() {
   return (
     <div ref={ref} aria-hidden className="absolute inset-0 -z-10">
       <motion.div className="absolute inset-0" style={still ? { scale: 1.04 } : { y: photoY, scale: photoScale }}>
-        <Image
-          src="/images/hero-court.webp"
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover object-[70%_center] opacity-70 max-md:object-[62%_center]"
-        />
+        {/* A slow camera drift that keeps the photo breathing while the page sits still. */}
+        <div className="hero-drift absolute inset-0">
+          <Image
+            src="/images/hero-court.webp"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-[70%_center] opacity-70 max-md:object-[62%_center]"
+          />
+        </div>
       </motion.div>
 
       {/* Navy wash: solid behind the copy, opening up to the photo on the right. */}

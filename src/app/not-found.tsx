@@ -8,7 +8,7 @@ export default function NotFound() {
       <CourtLines className="[mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
       <div className="mx-auto max-w-3xl px-5 text-center">
         <p className="eyebrow">Out of bounds</p>
-        <h1 className="display mt-5 text-[clamp(4rem,18vw,10rem)]">404</h1>
+        <h1 className="display mt-5 text-[clamp(4rem,14vw,8rem)]">404</h1>
         <p className="mx-auto mt-4 max-w-md font-mono text-sm leading-relaxed text-muted-foreground">
           That ball landed outside the court. The page you&apos;re after doesn&apos;t exist or has moved.
         </p>
