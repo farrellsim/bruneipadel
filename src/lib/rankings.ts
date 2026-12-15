@@ -38,6 +38,16 @@ export function podiumOrder(rows: RankedPlayer[]): RankedPlayer[] {
   return [second, first, third].filter((r): r is RankedPlayer => Boolean(r));
 }
 
+/** A podium only means something once someone has earned points; before that everyone ties at 0. */
+export function hasPodium(rows: RankedPlayer[]): boolean {
+  return (rows[0]?.points ?? 0) > 0;
+}
+
+/** Podium title from the shared rank, so tied players get the same title. */
+export function podiumLabel(rank: number): "Champion" | "Runner-up" | "Third" {
+  return rank === 1 ? "Champion" : rank === 2 ? "Runner-up" : "Third";
+}
+
 const NO_CLUB = new Set(["", "na", "n/a", "none", "no club", "any", "not applicable", "-", "—"]);
 
 /** Club as it should be shown, or null when the player has none. */

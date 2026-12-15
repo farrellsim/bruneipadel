@@ -8,7 +8,7 @@ import { PlayerAvatar } from "@/components/players/player-avatar";
 import { LevelBadge } from "@/components/players/level-badge";
 import { CountUp } from "@/components/ui/count-up";
 import { cn } from "@/lib/cn";
-import { displayClub, filterRanked, podiumOrder, rankPlayers, type LevelFilter } from "@/lib/rankings";
+import { displayClub, filterRanked, hasPodium, podiumLabel, podiumOrder, rankPlayers, type LevelFilter } from "@/lib/rankings";
 import type { Division, Player, RankedPlayer } from "@/lib/types";
 
 const DIVISIONS: { value: Division; label: string }[] = [
@@ -16,7 +16,6 @@ const DIVISIONS: { value: Division; label: string }[] = [
   { value: "Women", label: "Women's" },
 ];
 const LEVELS: LevelFilter[] = ["All", "Bronze", "Silver", "Gold"];
-const PODIUM_LABEL = ["Champion", "Runner-up", "Third"];
 
 export function RankingsBoard({ players, initialDivision }: { players: Player[]; initialDivision: Division }) {
   const [division, setDivision] = useState<Division>(initialDivision);
@@ -114,7 +113,7 @@ export function RankingsBoard({ players, initialDivision }: { players: Player[];
         </div>
       </div>
 
-      {!filtering && ranked.length > 0 && <Podium key={division} rows={ranked} />}
+      {!filtering && hasPodium(ranked) && <Podium key={division} rows={ranked} />}
 
       <section aria-labelledby="table-title" className="mt-12">
         <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4">
@@ -125,14 +124,14 @@ export function RankingsBoard({ players, initialDivision }: { players: Player[];
         </div>
 
         <div role="table" aria-labelledby="table-title" className="mt-2">
-          <div role="row" className="grid grid-cols-[3rem_1fr_auto] items-center gap-3 px-3 py-3 sm:grid-cols-[4rem_1fr_12rem_5rem_8rem]">
+          <div role="row" className="grid grid-cols-[3rem_1fr_auto] items-center gap-3 px-3 py-3 lg:grid-cols-[4rem_minmax(0,1fr)_minmax(0,12rem)_5rem_8rem]">
             {["Rank", "Player", "Club", "Move", "RallyPoints"].map((h, i) => (
               <span
                 key={h}
                 role="columnheader"
                 className={cn(
                   "eyebrow !text-[0.62rem]",
-                  (i === 2 || i === 3) && "hidden sm:block",
+                  (i === 2 || i === 3) && "hidden lg:block",
                   i === 3 && "text-center",
                   i === 4 && "text-right",
                 )}
@@ -218,7 +217,7 @@ function RankingRow({ row, index }: { row: RankedPlayer; index: number }) {
     >
       <Link
         href={`/players/${row.id}`}
-        className="group grid grid-cols-[3rem_1fr_auto] items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-card sm:grid-cols-[4rem_1fr_12rem_5rem_8rem]"
+        className="group grid grid-cols-[3rem_1fr_auto] items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-card lg:grid-cols-[4rem_minmax(0,1fr)_minmax(0,12rem)_5rem_8rem]"
       >
         <span role="cell" className="font-display text-lg text-muted-foreground transition-colors group-hover:text-foreground">
           {row.rank}
@@ -227,16 +226,16 @@ function RankingRow({ row, index }: { row: RankedPlayer; index: number }) {
           <PlayerAvatar name={row.name} photoUrl={row.photoUrl} size={40} />
           <span className="min-w-0">
             <span className="block truncate font-semibold">{row.name}</span>
-            <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+            <span className="flex items-center gap-2 whitespace-nowrap font-mono text-xs text-muted-foreground">
               {row.bplId}
               <LevelBadge level={row.level} className="!px-1.5 !py-0 !text-[0.55rem]" />
             </span>
           </span>
         </span>
-        <span role="cell" className="hidden truncate font-mono text-sm text-muted-foreground sm:block">
+        <span role="cell" className="hidden truncate font-mono text-sm text-muted-foreground lg:block">
           {club ?? "—"}
         </span>
-        <span role="cell" className="hidden text-center font-mono text-xs sm:block">
+        <span role="cell" className="hidden text-center font-mono text-xs lg:block">
           <Movement value={row.movement} />
         </span>
         <span role="cell" className="text-right font-display text-lg">
@@ -254,11 +253,11 @@ function Podium({ rows }: { rows: RankedPlayer[] }) {
   return (
     <ol aria-label="Top three" className="mt-14 grid grid-cols-3 items-end gap-2 sm:gap-5">
       {ordered.map((row) => {
-        const place = rows.indexOf(row); // 0 = champion
+        const place = rows.indexOf(row); // position on the podium: 0 = centre
         const club = displayClub(row.club);
-        const isChampion = place === 0;
+        const isChampion = row.rank === 1;
         return (
-          <li key={row.id} className={cn("flex flex-col items-center text-center", isChampion ? "order-2" : place === 1 ? "order-1" : "order-3")}>
+          <li key={row.id} className={cn("flex flex-col items-center text-center", place === 0 ? "order-2" : place === 1 ? "order-1" : "order-3")}>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -297,7 +296,7 @@ function Podium({ rows }: { rows: RankedPlayer[] }) {
               <span className="flex flex-col items-center">
                 <span className="font-display text-2xl leading-none">{row.rank}</span>
                 <span className="mt-1 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-muted-foreground">
-                  {PODIUM_LABEL[place]}
+                  {podiumLabel(row.rank)}
                 </span>
               </span>
             </motion.div>

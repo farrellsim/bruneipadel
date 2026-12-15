@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { displayClub, filterRanked, podiumOrder, rankPlayers } from "./rankings";
+import { displayClub, filterRanked, hasPodium, podiumLabel, podiumOrder, rankPlayers } from "./rankings";
 import type { Player } from "./types";
 
 function player(overrides: Partial<Player>): Player {
@@ -85,6 +85,28 @@ describe("podiumOrder", () => {
   it("handles fewer than three players", () => {
     const rows = rankPlayers(players, "Women");
     expect(podiumOrder(rows).map((r) => r.name)).toEqual(["Nisa"]);
+  });
+});
+
+describe("hasPodium", () => {
+  it("is false while nobody has earned points", () => {
+    const rows = rankPlayers([player({ name: "A", points: 0 }), player({ name: "B", points: 0 })], "Men");
+    expect(hasPodium(rows)).toBe(false);
+  });
+
+  it("is true once the leader has points", () => {
+    expect(hasPodium(rankPlayers(players, "Men"))).toBe(true);
+  });
+
+  it("is false for an empty division", () => {
+    expect(hasPodium([])).toBe(false);
+  });
+});
+
+describe("podiumLabel", () => {
+  it("follows the shared rank, not the position", () => {
+    expect([1, 1, 3].map(podiumLabel)).toEqual(["Champion", "Champion", "Third"]);
+    expect([1, 2, 2].map(podiumLabel)).toEqual(["Champion", "Runner-up", "Runner-up"]);
   });
 });
 
