@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Hide the dev-only "N" badge; errors still show when they happen.
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
