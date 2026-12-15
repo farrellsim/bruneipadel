@@ -87,6 +87,9 @@
     @apply bg-background text-foreground font-sans antialiased;
     text-rendering: optimizeLegibility;
   }
+  p {
+    text-wrap: pretty;
+  }
   ::selection {
     background: var(--accent);
     color: white;
@@ -321,4 +324,103 @@ html[data-intro="skip"] {
 }
 @media (prefers-reduced-motion: reduce) {
   .empty-ball { animation: none; }
+}
+
+/* ---------- Ambient loops (all of these stop under reduced motion) ---------- */
+
+/* Hero photo: a slow camera drift. */
+.hero-drift {
+  animation: hero-drift 24s ease-in-out infinite alternate;
+}
+@keyframes hero-drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.07) translate3d(-1.5%, -1%, 0); }
+}
+
+/* Hero scoreboard strip: one copy of the list scrolls past, the second fills the seam. */
+.ticker__row {
+  animation: ticker 38s linear infinite;
+}
+.ticker:hover .ticker__row {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to { transform: translateX(-100%); }
+}
+
+/* #1 section: floodlights breathe, and a glint crosses the numeral every 7 s. */
+.floodlights {
+  animation: floodlights 7s ease-in-out infinite alternate;
+}
+@keyframes floodlights {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+.numeral-glint {
+  background-position-x: 100%;
+}
+.numeral-glint.is-on {
+  animation: numeral-glint 7s cubic-bezier(0.65, 0, 0.35, 1) 0.55s infinite;
+}
+@keyframes numeral-glint {
+  0% { background-position-x: 100%; }
+  22%, 100% { background-position-x: 0%; }
+}
+
+/* Join section: a four-shot rally. Shots alternate sides; each lands at 12.5 % steps. */
+.rally-ball {
+  transform: translate(30px, 150px);
+  animation: rally 6s linear infinite;
+}
+@keyframes rally {
+  0% { transform: translate(30px, 150px) scale(1); }
+  6% { transform: translate(165px, 110px) scale(1.5); }
+  12.5% { transform: translate(300px, 70px) scale(1); }
+  25% { transform: translate(372px, 48px) scale(1.15); }
+  31% { transform: translate(241px, 89px) scale(1.5); }
+  37.5% { transform: translate(110px, 130px) scale(1); }
+  50% { transform: translate(28px, 62px) scale(1.15); }
+  56% { transform: translate(159px, 106px) scale(1.5); }
+  62.5% { transform: translate(290px, 150px) scale(1); }
+  75% { transform: translate(370px, 160px) scale(1.15); }
+  81% { transform: translate(237px, 117px) scale(1.5); }
+  87.5% { transform: translate(105px, 75px) scale(1); }
+  100% { transform: translate(30px, 150px) scale(1); }
+}
+.rally-ping {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rally-ping 6s ease-out infinite;
+}
+@keyframes rally-ping {
+  0% { opacity: 0.9; transform: scale(0.3); }
+  10% { opacity: 0; transform: scale(1.8); }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift,
+  .floodlights,
+  .numeral-glint.is-on,
+  .rally-ball,
+  .rally-ping {
+    animation: none;
+  }
+  .ticker {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+    mask-image: none;
+  }
+  .ticker__row {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+  .ticker__row[aria-hidden],
+  .ticker__row li[aria-hidden] {
+    display: none;
+  }
 }

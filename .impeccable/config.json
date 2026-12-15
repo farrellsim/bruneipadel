@@ -20,6 +20,16 @@
         ],
         "createdAt": "2026-12-14T17:12:56.451Z",
         "reason": "Physical ball bounce in the empty-state court illustration (gravity), not bounce easing on UI controls"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "src/app/globals.css",
+          "src/components/home/score-ticker.tsx"
+        ],
+        "createdAt": "2026-12-15T04:47:51.000Z",
+        "reason": "Owner asked for motion that runs on its own; the hero scoreboard strip carries league facts, pauses on hover, reads in full to screen readers and stands still under reduced motion"
       }
     ]
   }
