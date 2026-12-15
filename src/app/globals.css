@@ -126,7 +126,7 @@
     background-clip: text;
     color: transparent;
   }
-  :where(html:not(.dark)) .chrome-numeral {
+  :where(html:not(.dark)) .chrome-numeral:not(:where(.dark *)) {
     background: linear-gradient(180deg, hsl(222 56% 22%) 0%, hsl(222 56% 14%) 60%, hsl(215 30% 40%) 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -337,7 +337,7 @@ html[data-intro="skip"] {
   to { transform: scale(1.07) translate3d(-1.5%, -1%, 0); }
 }
 
-/* #1 section: floodlights breathe, and a glint crosses the numeral every 7 s. */
+/* #1 section: the floodlights breathe. */
 .floodlights {
   animation: floodlights 7s ease-in-out infinite alternate;
 }
@@ -345,15 +345,41 @@ html[data-intro="skip"] {
   from { opacity: 0.7; }
   to { opacity: 1; }
 }
-.numeral-glint {
-  background-position-x: 100%;
+
+/* Fixtures board: the status light pulses like a scoreboard. */
+.board-led {
+  box-shadow: 0 0 10px var(--ball);
+  animation: board-led 2.4s ease-in-out infinite;
 }
-.numeral-glint.is-on {
-  animation: numeral-glint 7s cubic-bezier(0.65, 0, 0.35, 1) 0.55s infinite;
+@keyframes board-led {
+  50% { opacity: 0.35; }
 }
-@keyframes numeral-glint {
-  0% { background-position-x: 100%; }
-  22%, 100% { background-position-x: 0%; }
+
+/* Player passes tilt towards the mouse, with a sheen that follows it. */
+.pass-tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  border-radius: var(--radius-card);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s var(--ease-out-quart);
+}
+.pass-tilt[data-tilt] {
+  transition-duration: 0.12s;
+}
+.pass-tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--sx, 50%) var(--sy, 0%), rgb(255 255 255 / 0.22), transparent 55%);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pass-tilt[data-tilt]::after {
+  opacity: 1;
 }
 
 /* ---------- Join section: the 3D court (components/home/court-3d.tsx) ---------- */
@@ -529,7 +555,7 @@ html[data-intro="skip"] {
 @media (prefers-reduced-motion: reduce) {
   .hero-drift,
   .floodlights,
-  .numeral-glint.is-on,
+  .board-led,
   .court3d__turn,
   .court3d__ballpath,
   .court3d__lift,
