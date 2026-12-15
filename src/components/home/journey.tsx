@@ -84,7 +84,7 @@ export function Journey() {
   const shown = reduce ? 4 : lit;
 
   return (
-    <div ref={section} className="relative mt-16">
+    <div ref={section} className="relative mt-10">
       {/* Desktop: a rally drawn over the cards. */}
       <svg viewBox="0 0 1200 200" className="hidden w-full overflow-visible md:block" aria-hidden>
         <line x1="0" y1="170" x2="1200" y2="170" stroke="var(--line)" strokeWidth="2" strokeDasharray="2 10" />
@@ -132,27 +132,27 @@ export function Journey() {
             <article
               key={step.title}
               className={cn(
-                "relative rounded-[var(--radius-card)] border p-6 pl-14 transition-[border-color,background-color,transform] duration-500 md:pl-6",
+                "relative rounded-[var(--radius-card)] border p-5 pl-14 transition-[border-color,background-color,transform] duration-500 md:pl-5",
                 on ? "border-accent/50 bg-card md:-translate-y-1" : "border-border bg-card/40",
               )}
             >
               <span
                 aria-hidden
                 className={cn(
-                  "absolute left-[0.95rem] top-7 size-3.5 rounded-full border-2 transition-colors duration-500 md:hidden",
+                  "absolute left-[0.95rem] top-6 size-3.5 rounded-full border-2 transition-colors duration-500 md:hidden",
                   on ? "border-accent bg-accent" : "border-border bg-background",
                 )}
               />
               <p
                 className={cn(
-                  "font-mono text-4xl transition-colors duration-500",
-                  on ? "text-accent" : "text-muted-foreground/40",
+                  "font-mono text-2xl transition-colors duration-500",
+                  on ? "text-accent" : "text-muted-foreground/70",
                 )}
               >
                 0{i + 1}
               </p>
-              <h3 className="display mt-5 text-lg leading-tight">{step.title}</h3>
-              <p className="mt-3 font-mono text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+              <h3 className="display mt-4 text-[0.95rem] leading-tight">{step.title}</h3>
+              <p className="mt-2.5 font-mono text-[0.8rem] leading-relaxed text-muted-foreground">{step.body}</p>
             </article>
           );
         })}

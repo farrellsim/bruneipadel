@@ -29,7 +29,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         </Link>
 
         <div>
-          <p className="display text-[clamp(2.5rem,4.6vw,4.25rem)]">
+          <p className="display text-[clamp(2.25rem,3.8vw,3.5rem)]">
             Your game.
             <br />
             Your rank.

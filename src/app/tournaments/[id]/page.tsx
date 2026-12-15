@@ -51,7 +51,7 @@ async function TournamentDetails({ params }: { params: Promise<{ id: string }> }
         <LevelBadge level={t.level} />
         <span className="eyebrow">Organised by {t.organizer}</span>
       </div>
-      <h1 className="display mt-5 text-[clamp(2.25rem,7vw,4.5rem)]">{t.name}</h1>
+      <h1 className="display mt-5 text-[clamp(1.9rem,5vw,3.5rem)]">{t.name}</h1>
       <dl className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-border bg-border sm:grid-cols-4">
         {facts.map((f) => (
           <div key={f.label} className="bg-card p-5">
