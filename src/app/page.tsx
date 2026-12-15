@@ -11,11 +11,10 @@ import { TournamentCard } from "@/components/tournaments/tournament-card";
 import { EmptyCourt } from "@/components/tournaments/empty-court";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { getFeaturedPlayers, getPlayers, getUpcomingTournaments } from "@/lib/data";
+import { getFeaturedPlayers, getUpcomingTournaments } from "@/lib/data";
 
 export default async function HomePage() {
-  const [players, featured, upcoming] = await Promise.all([
-    getPlayers(),
+  const [featured, upcoming] = await Promise.all([
     getFeaturedPlayers(),
     getUpcomingTournaments(3),
   ]);
@@ -23,16 +22,10 @@ export default async function HomePage() {
   return (
     <>
       <Intro />
-      <Hero playerCount={players.length} />
+      <Hero />
 
       <section id="how-it-works" className="scroll-mt-24 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
-            <SectionHeading eyebrow="Player Journey" title="From first serve to national rank." />
-            <p className="max-w-md font-mono text-sm leading-relaxed text-muted-foreground lg:justify-self-end lg:pb-1">
-              A clean, verified path for every Bruneian padel player. Four steps. No shortcuts.
-            </p>
-          </Reveal>
           <Journey />
         </div>
       </section>

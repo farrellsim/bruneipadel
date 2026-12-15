@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { CourtLines } from "@/components/ui/court-lines";
-import { RallyCourt } from "./rally-court";
+import { Court3D } from "./court-3d";
 
 const LINES = ["Your game.", "Your rank.", "Your legacy."];
 
@@ -63,9 +63,8 @@ export function JoinCallout() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
           transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="hidden sm:block"
         >
-          <RallyCourt className="mx-auto max-w-lg" />
+          <Court3D className="-mx-5 sm:mx-0" />
         </motion.div>
       </div>
     </section>
