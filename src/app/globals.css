@@ -139,6 +139,14 @@
   display: grid;
   place-items: center;
   pointer-events: auto;
+  /* Stops catching taps when the sequence ends, even if JavaScript never loads. */
+  animation: intro-done 0s linear 2.6s forwards;
+}
+@keyframes intro-done {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 .intro__half {
   position: absolute;

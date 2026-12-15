@@ -16,7 +16,14 @@ export function Intro() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (root.dataset.intro === "skip") {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("bpl-intro") === "1";
+    } catch {
+      // Storage blocked: fall back to the gate script's flag.
+    }
+    if (root.dataset.intro === "skip" || seen) {
+      root.dataset.intro = "skip";
       // eslint-disable-next-line react-hooks/set-state-in-effect -- skipped before paint by the gate script
       setDone(true);
       return;
@@ -31,7 +38,7 @@ export function Intro() {
       root.dataset.intro = "skip";
       setDone(true);
     };
-    const timer = window.setTimeout(() => setDone(true), INTRO_MS);
+    const timer = window.setTimeout(skip, INTRO_MS);
     window.addEventListener("keydown", skip, { once: true });
     window.addEventListener("wheel", skip, { once: true, passive: true });
     window.addEventListener("touchmove", skip, { once: true, passive: true });
