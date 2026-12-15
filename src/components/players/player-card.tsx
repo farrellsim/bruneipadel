@@ -8,7 +8,7 @@ export function PlayerCard({ player, position }: { player: Player; position: num
   return (
     <Link
       href={`/players/${player.id}`}
-      className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-card p-4 transition sm:p-5-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent/60"
+      className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-card p-4 transition-[border-color,transform] duration-300 sm:p-5 hover:-translate-y-1 hover:border-accent/60"
     >
       <span
         aria-hidden

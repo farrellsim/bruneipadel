@@ -23,7 +23,6 @@ function isActive(pathname: string, href: string) {
 export function SiteHeader() {
   const pathname = usePathname();
   const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // The menu belongs to the page it was opened on, so navigating closes it.
   const [menuPath, setMenuPath] = useState<string | null>(null);
@@ -33,12 +32,8 @@ export function SiteHeader() {
     setMenuPath(value ? pathname : null);
   };
 
-  // Tuck the bar away while scrolling down, bring it back on any scroll up.
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 12);
-    setHidden(y > 160 && y > previous && !open);
-  });
+  // The bar stays put; it only gains a solid backing once the page moves.
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 12));
 
   useEffect(() => {
     if (!open) return;
@@ -62,10 +57,7 @@ export function SiteHeader() {
   const overHero = pathname === "/" && !scrolled && !open;
 
   return (
-    <motion.header
-      initial={false}
-      animate={{ y: hidden ? "-110%" : "0%" }}
-      transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
+    <header
       className={cn("fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5", overHero && "dark")}
     >
       <div
@@ -169,6 +161,6 @@ export function SiteHeader() {
           </motion.nav>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

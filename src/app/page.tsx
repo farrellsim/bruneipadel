@@ -4,85 +4,59 @@ import { Intro } from "@/components/home/intro";
 import { Hero } from "@/components/home/hero";
 import { Journey } from "@/components/home/journey";
 import { NumberOne } from "@/components/home/number-one";
+import { FixturesBoard } from "@/components/home/fixtures-board";
+import { PlayerPasses } from "@/components/home/player-passes";
 import { OrganizerCallout } from "@/components/home/organizer-callout";
 import { JoinCallout } from "@/components/home/join-callout";
-import { PlayerCard } from "@/components/players/player-card";
-import { TournamentCard } from "@/components/tournaments/tournament-card";
-import { EmptyCourt } from "@/components/tournaments/empty-court";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getFeaturedPlayers, getUpcomingTournaments } from "@/lib/data";
 
+function MoreLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="group inline-flex items-center gap-1.5 font-mono text-sm text-muted-foreground hover:text-foreground"
+    >
+      {children} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+    </Link>
+  );
+}
+
 export default async function HomePage() {
-  const [featured, upcoming] = await Promise.all([
-    getFeaturedPlayers(),
-    getUpcomingTournaments(3),
-  ]);
+  const [featured, upcoming] = await Promise.all([getFeaturedPlayers(), getUpcomingTournaments(3)]);
 
   return (
     <>
       <Intro />
       <Hero />
-
-      <section id="how-it-works" className="scroll-mt-24 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Journey />
-        </div>
-      </section>
-
+      <Journey />
       <NumberOne />
 
-      {/* Tournaments: on desktop the heading and organizer card hold a side column and the fixtures fill the rest;
-          on a phone the fixtures come straight after the heading. */}
+      {/* Tournaments: a courtside fixtures board, then the organizer invitation as a wide band. */}
       <section className="py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14">
-          <Reveal>
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <SectionHeading title="Upcoming tournaments" />
-            <Link
-              href="/tournaments"
-              className="group mt-5 inline-flex items-center gap-1.5 font-mono text-sm text-muted-foreground hover:text-foreground"
-            >
-              View all <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
+            <MoreLink href="/tournaments">View all</MoreLink>
           </Reveal>
-          <Reveal delay={0.08} className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            {upcoming.length > 0 ? (
-              <div className="grid gap-4">
-                {upcoming.map((t) => (
-                  <TournamentCard key={t.id} tournament={t} />
-                ))}
-              </div>
-            ) : (
-              <EmptyCourt title="No upcoming tournaments.">
-                New BPL tournaments appear here as soon as organizers publish them. Check back soon.
-              </EmptyCourt>
-            )}
+          <Reveal delay={0.08} className="mt-8">
+            <FixturesBoard tournaments={upcoming} />
           </Reveal>
-          <Reveal delay={0.12} className="lg:col-start-1 lg:row-start-2">
-            <OrganizerCallout stacked />
+          <Reveal delay={0.12} className="mt-4">
+            <OrganizerCallout />
           </Reveal>
         </div>
       </section>
 
-      {/* Featured players: a centred heading over a single row of passes. */}
-      <section className="border-t border-border bg-background-deep py-20 sm:py-24">
+      {/* Featured players: the newest passes, dealt onto the table. */}
+      <section className="overflow-hidden border-t border-border bg-background-deep py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal className="flex flex-col items-center text-center">
+          <Reveal className="flex flex-col items-center gap-5 text-center">
             <SectionHeading title="Featured players" className="flex flex-col items-center" />
-            <Link
-              href="/rankings"
-              className="group mt-5 inline-flex items-center gap-1.5 font-mono text-sm text-muted-foreground hover:text-foreground"
-            >
-              Full rankings <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
+            <MoreLink href="/rankings">Full rankings</MoreLink>
           </Reveal>
-          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {featured.map((p, i) => (
-              <Reveal key={p.id} delay={0.06 * i}>
-                <PlayerCard player={p} position={i + 1} />
-              </Reveal>
-            ))}
-          </div>
+          <PlayerPasses players={featured} />
         </div>
       </section>
 
