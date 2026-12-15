@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Brand colours are the live site's values (bruneipadelleague.com, Dec 2026).
+ * Light theme = its :root, dark theme = its .dark.
+ */
+:root {
+  --background: hsl(210 40% 98%);
+  --background-deep: hsl(210 40% 94%);
+  --foreground: hsl(217 41% 14%);
+  --card: hsl(0 0% 100%);
+  --card-raised: hsl(210 40% 96%);
+  --muted: hsl(210 40% 96%);
+  --muted-foreground: hsl(215 25% 31%);
+  --border: hsl(214 23% 89%);
+  --primary: hsl(222 56% 14%);
+  --primary-foreground: hsl(0 0% 100%);
+  --accent: hsl(215 58% 50%);
+  --accent-soft: hsl(215 58% 50% / 0.1);
+  --silver: hsl(215 18% 56%);
+  --silver-soft: hsl(210 30% 93%);
+  --line: hsl(217 41% 14% / 0.1);
+  --ring: hsl(215 58% 50%);
+  --ball: #d9f24a;
+}
+
+.dark {
+  --background: hsl(222 47% 11%);
+  --background-deep: #070f21;
+  --foreground: hsl(210 40% 96%);
+  --card: hsl(217 33% 15%);
+  --card-raised: hsl(217 33% 18%);
+  --muted: hsl(217 33% 17%);
+  --muted-foreground: hsl(213 25% 80%);
+  --border: hsl(215 28% 27%);
+  --primary: hsl(215 58% 50%);
+  --primary-foreground: hsl(0 0% 100%);
+  --accent: #60a5fa;
+  --accent-soft: rgb(96 165 250 / 0.12);
+  --silver: hsl(215 18% 72%);
+  --silver-soft: hsl(210 30% 93%);
+  --line: rgb(255 255 255 / 0.08);
+  --ring: hsl(215 55% 60%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-deep: var(--background-deep);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-raised: var(--card-raised);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-silver: var(--silver);
+  --color-silver-soft: var(--silver-soft);
+  --color-line: var(--line);
+  --color-ring: var(--ring);
+  --color-ball: var(--ball);
+  --color-navy: #0e1a33;
+  --color-navy-deep: #070f21;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-inter), sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, monospace;
+
+  --radius-card: 1rem;
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--accent);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Wide display headings (Benzin on the old site). */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 125;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+    text-wrap: balance;
+  }
+  /* Mono eyebrow labels. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver);
+  }
+  .chrome-numeral {
+    background: linear-gradient(180deg, #ffffff 0%, hsl(215 18% 78%) 55%, hsl(215 14% 52%) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  :where(html:not(.dark)) .chrome-numeral {
+    background: linear-gradient(180deg, hsl(222 56% 22%) 0%, hsl(222 56% 14%) 60%, hsl(215 30% 40%) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+/* ---------- Intro (plays before hydration; see components/home/intro.tsx) ---------- */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  /* Stops catching taps when the sequence ends, even if JavaScript never loads. */
+  animation: intro-done 0s linear 2.6s forwards;
+}
+@keyframes intro-done {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+.intro__half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #070f21;
+  animation: intro-split 0.75s var(--ease-out-expo) 1.85s forwards;
+}
+.intro__half--top {
+  top: 0;
+}
+.intro__half--bottom {
+  bottom: 0;
+  animation-name: intro-split-down;
+}
+.intro__net {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  transform: scaleX(0);
+  animation:
+    intro-net 0.9s var(--ease-out-expo) 0.15s forwards,
+    intro-fade 0.3s ease 1.8s forwards;
+}
+.intro__stage {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  animation: intro-fade 0.35s ease 1.75s forwards;
+}
+.intro__ring {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.intro__ring circle {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.9);
+  stroke-width: 2.5;
+  stroke-dasharray: 502;
+  stroke-dashoffset: 502;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: intro-draw 0.9s var(--ease-out-quart) 0.2s forwards;
+}
+.intro__logo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.86);
+  animation: intro-logo 0.5s var(--ease-out-expo) 1.05s forwards;
+}
+.intro__ball {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #f3ffb0, var(--ball) 55%, #9db81f);
+  box-shadow: 0 0 24px rgb(217 242 74 / 0.45);
+  animation: intro-ball 1.05s linear 0s forwards;
+}
+.intro__skip {
+  position: absolute;
+  bottom: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.45);
+  opacity: 0;
+  animation: intro-fade-in 0.4s ease 0.6s forwards, intro-fade 0.2s ease 1.75s forwards;
+}
+
+/* The ball comes in from the left, bounces twice on the net line, and lands in the ring. */
+@keyframes intro-ball {
+  0% { transform: translate(-46vw, -34vh) scale(0.7); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  38% { transform: translate(-22vw, 0) scale(1.15, 0.8); animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1); }
+  58% { transform: translate(-10vw, -14vh) scale(1); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  76% { transform: translate(-2vw, 0) scale(1.12, 0.85); animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1); }
+  88% { transform: translate(0, -4vh) scale(1); }
+  100% { transform: translate(0, 0) scale(0); opacity: 0; }
+}
+@keyframes intro-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes intro-logo {
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes intro-net {
+  to { transform: scaleX(1); }
+}
+@keyframes intro-split {
+  to { transform: translateY(-101%); }
+}
+@keyframes intro-split-down {
+  to { transform: translateY(101%); }
+}
+@keyframes intro-fade {
+  to { opacity: 0; }
+}
+@keyframes intro-fade-in {
+  to { opacity: 1; }
+}
+
+/* Skipped: returning in the same tab session, reduced motion, or clicked away. */
+html[data-intro="skip"] .intro {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+/* Hero entrance runs after the intro, or straight away when it is skipped. */
+.hero-rise {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: hero-rise 0.9s var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--intro-delay, 2.05s) + var(--d, 0s));
+}
+html[data-intro="skip"] {
+  --intro-delay: 0.05s;
+}
+@keyframes hero-rise {
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* Hero court diagram: each line draws in after the intro. */
+.hero-court :is(rect, line) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: court-draw 1.6s var(--ease-out-quart) forwards;
+  animation-delay: calc(var(--intro-delay, 2.05s) + 0.1s);
+}
+.hero-court line:nth-of-type(1) { animation-delay: calc(var(--intro-delay, 2.05s) + 0.35s); }
+.hero-court line:nth-of-type(n + 2) { animation-delay: calc(var(--intro-delay, 2.05s) + 0.6s); }
+@keyframes court-draw {
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-court :is(rect, line) {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Empty-state ball: an idle bounce on the service line. */
+.empty-ball {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: idle-bounce 1.8s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes idle-bounce {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(26px) scale(1.1, 0.88); }
+  50% { transform: translateY(26px) scale(1.12, 0.85); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .empty-ball { animation: none; }
+}
