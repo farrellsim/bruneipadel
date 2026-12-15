@@ -43,10 +43,15 @@ export function SiteHeader() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuPath(null);
+    // The menu is phone-only: widening past md hides it, so close it and free the scroll.
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onWide = (e: MediaQueryListEvent) => e.matches && setMenuPath(null);
     document.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onWide);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onWide);
       document.body.style.overflow = "";
     };
   }, [open]);
