@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
 /**
  * The court photo with a slow parallax, plus a top-down padel court drawn in
@@ -15,10 +15,12 @@ export function HeroBackdrop() {
   const photoScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.12]);
   const courtY = useTransform(scrollYProgress, [0, 1], ["0%", "-22%"]);
   const courtRotate = useTransform(scrollYProgress, [0, 1], [-8, -2]);
+  // Scroll-linked styles bypass MotionConfig, so reduced motion pins them here.
+  const still = useReducedMotion();
 
   return (
     <div ref={ref} aria-hidden className="absolute inset-0 -z-10">
-      <motion.div className="absolute inset-0" style={{ y: photoY, scale: photoScale }}>
+      <motion.div className="absolute inset-0" style={still ? { scale: 1.04 } : { y: photoY, scale: photoScale }}>
         <Image
           src="/images/hero-court.webp"
           alt=""
@@ -36,7 +38,7 @@ export function HeroBackdrop() {
       <motion.svg
         viewBox="0 0 200 400"
         className="hero-court absolute -left-[6%] top-[8%] h-[115%] w-auto opacity-[0.16] max-md:-left-[30%] max-md:opacity-[0.07]"
-        style={{ y: courtY, rotate: courtRotate }}
+        style={still ? { rotate: -8 } : { y: courtY, rotate: courtRotate }}
         fill="none"
         stroke="white"
         strokeWidth="0.6"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { CourtLines } from "@/components/ui/court-lines";
 
 /** The "#1" moment: floodlights come up over a chrome numeral as it scrolls in. */
@@ -10,6 +10,7 @@ export function NumberOne() {
   const inView = useInView(ref, { once: true, margin: "0px 0px -25% 0px" });
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const numeralY = useTransform(scrollYProgress, [0, 1], ["12%", "-12%"]);
+  const still = useReducedMotion();
 
   return (
     <section
@@ -28,7 +29,7 @@ export function NumberOne() {
 
       <motion.p
         aria-hidden
-        style={{ y: numeralY }}
+        style={still ? undefined : { y: numeralY }}
         initial={{ opacity: 0, scale: 0.9, filter: "blur(10px)" }}
         animate={inView ? { opacity: 1, scale: 1, filter: "blur(0px)" } : {}}
         transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
