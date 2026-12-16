@@ -3,6 +3,7 @@ import { Archivo, Fira_Code, Inter } from "next/font/google";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Providers } from "@/components/site/providers";
+import { indexingAllowed } from "@/lib/indexing";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -25,6 +26,8 @@ export const metadata: Metadata = {
     "Brunei's national padel tournament & ranking platform. Compete in official tournaments, earn RallyPoints, and climb the national rankings.",
   appleWebApp: { title: "Brunei Padel League", statusBarStyle: "black" },
   openGraph: { siteName: "Brunei Padel League", type: "website" },
+  // Kept out of search results until the site moves to bruneipadelleague.com (see lib/indexing.ts).
+  robots: indexingAllowed() ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
